@@ -1,7 +1,7 @@
 # Meal display: notes
 
 ## What's built
-**Step 1: hosting and data test** (13 December 2026). Hosting works on the iPad; the Google side isn't set up yet
+**Step 1: hosting and data test** (13 December 2026). Done: the iPad reads the test Sheet through Apps Script
 - Live at https://oddpebble28.github.io/meal-display/ (GitHub Pages, public repo `oddpebble28/meal-display`). Tom opened it on the iPad with `#plan=demo` on 13 Dec: it looks the same as on the Mac and the strip swipes.
 - A tiny page showing today's date and tonight's dinner, with a status line bottom right saying where the data came from ("Loaded from Google at 11:44" or "Showing the copy saved at…").
 - `google/Code.gs`: the Apps Script. It reads the Plan, Recipes and Steps tabs and sends everything the page will ever need (whole plan, all recipes and steps) in one go. It only reads the Sheet.
@@ -72,10 +72,11 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 ## Publishing changes
 Commits use Tom's GitHub noreply address (set for this project only). After each commit, Tom opens GitHub Desktop and clicks **Push origin**. The iPad gets the update a minute or two later (reload the page).
 
-## What Tom needs to do (step 1)
-1. ~~GitHub repo and Pages~~ Done 13 Dec 2026.
-2. **Set up the Apps Script**: follow `google/SETUP.md` steps 1–4.
-3. **On the iPad**: open `https://oddpebble28.github.io/meal-display/#plan=<script address>` in Safari. Check the corner says "Loaded from Google at…". Then Share → Add to Home Screen.
+## Step 1 setup (done 13 Dec 2026)
+- GitHub repo and Pages: done.
+- Apps Script "Meal display" in Tom's account, deployed as a web app, reading "Family meal plan (TEST)". Checked: it returns the test plan.
+- Getting the address onto the iPad: the iPad is signed in to someone else's Apple ID (password unknown), so no iCloud, Notes or Google sign-in. Typing the long address by hand was too error-prone. What worked: open the full address in Safari on the Mac, then Share → AirDrop to the iPad (iPad AirDrop set to "Everyone", which needs no sign-in). Use this for any future address change.
+- If AirDrop ever stops working: serve a one-off setup page from the Mac on the home Wi-Fi (a short address to type), kept out of git.
 
 ## Open questions
 - ~~Does GitHub Pages load on iOS 10?~~ **Yes** (13 Dec 2026). No need for the Apps Script hosting fallback.
