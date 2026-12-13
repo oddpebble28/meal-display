@@ -72,7 +72,7 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 - Arrow keys and Escape work on the Mac, for testing.
 - The "stop the page bouncing" code moved to `touch.js` and now also lets the ingredients list scroll up and down.
 
-**Step 5: timers** (13 December 2026), tested on the Mac with the demo plan (sound not yet heard on the iPad)
+**Step 5: timers** (13 December 2026). Works on the iPad: Tom ran the 4-minute broccoli timer, the chime played, and going home and back returned to the step
 - Steps with a time get a "Start timer · 12 mins" button. Once started it becomes a big countdown with a Stop button.
 - Timers keep going when you move step or go home, and several can run at once. Other running timers show as small chips ("Step 1 11:49"); tap one to jump to its step. On the home screen they sit in the top bar; tap to reopen the recipe at that step.
 - Stop takes two taps: the first changes it to "Tap again to stop" for 3 seconds.
@@ -89,12 +89,12 @@ Commits use Tom's GitHub noreply address (set for this project only). After each
 - If AirDrop ever stops working: serve a one-off setup page from the Mac on the home Wi-Fi (a short address to type), kept out of git.
 
 ## Open questions
-- **Can you hear the chime on the iPad?** iOS may silence web page sounds when the iPad's side switch is set to mute, and it follows the volume buttons. Check: volume up, side switch not on mute, start a timer, wait for it. If it's silent, the full-screen "Timer done" still works, and we can look at other options.
+- ~~Can you hear the chime on the iPad?~~ **Yes** (13 Dec 2026).
 - ~~Does GitHub Pages load on iOS 10?~~ **Yes** (13 Dec 2026). No need for the Apps Script hosting fallback.
 - ~~Does the strip swipe on the real iPad?~~ **Yes** (13 Dec 2026). Still to check once the cooking view exists: a tap on a tile doesn't count as a swipe, and the page doesn't bounce in the Home Screen app.
 
 ## For step 6 (hard to break)
-- **Old copies after an update.** Testing step 4, the browser mixed an old saved copy of the page with new files, which broke it until a fresh reload. GitHub Pages tells browsers to keep files for 10 minutes, and a Home Screen app may keep them longer. Step 6 should add version numbers to the file links (so an update always loads a matching set), and the nightly reload will pick updates up.
+- **Old copies after an update.** Confirmed on the iPad after step 5: the Home Screen app kept showing the old version (no timers) until Tom waited about 10 minutes and closed the app fully. Testing step 4, the browser mixed an old saved copy of the page with new files, which broke it until a fresh reload. GitHub Pages tells browsers to keep files for 10 minutes, and a Home Screen app may keep them longer. Step 6 should add version numbers to the file links (so an update always loads a matching set), and the nightly reload will pick updates up.
 - Should the cooking view go back to the home screen by itself after a few hours, so the morning glance never lands on last night's recipe?
 
 ## What's next
