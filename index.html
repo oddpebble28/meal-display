@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Dinner</title>
+
+  <!-- Size the page to the iPad screen and stop pinch-zoom. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+  <!-- When opened from the Home Screen icon: run full screen, with no Safari bars. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Dinner">
+
+  <!-- Stop iOS turning dates and numbers into blue links. -->
+  <meta name="format-detection" content="telephone=no, date=no, address=no">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="test-card">
+    <div id="today" class="label"></div>
+    <div class="label small">Tonight</div>
+    <h1 id="dinner" class="dinner">Loading…</h1>
+    <div id="detail" class="detail"></div>
+  </main>
+
+  <div id="status" class="status"></div>
+  <div id="error" class="error"></div>
+
+  <script src="sample-data.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

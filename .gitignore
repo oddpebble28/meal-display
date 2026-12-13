@@ -1,0 +1,9 @@
+# Private settings go in files ending .local.*, which git ignores.
+*.local.*
+.env
+
+# Mac clutter
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
