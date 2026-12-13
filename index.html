@@ -24,6 +24,8 @@
     <!-- Today's date on the left, how far the plan goes on the right. -->
     <header class="topbar">
       <div id="today" class="today"></div>
+      <!-- Running timers: tap one to go back to its step. -->
+      <div id="home-timers" class="home-timers"></div>
       <div id="runs-to" class="runs-to"></div>
     </header>
 
@@ -81,7 +83,7 @@
       <section class="cook-method">
         <div id="cook-step-count" class="cook-label"></div>
         <div id="cook-step-text" class="cook-step-text"></div>
-        <!-- The timer button for this step goes here (step 5). -->
+        <!-- This step's timer button or countdown, plus any other running timers. -->
         <div id="cook-timer" class="cook-timer"></div>
         <div class="cook-buttons">
           <div id="cook-back" class="cook-button back">&#8249; Back</div>
@@ -89,6 +91,18 @@
         </div>
       </section>
     </div>
+  </div>
+
+  <!-- ===== "Timer done": covers everything until OK is tapped ===== -->
+  <div id="timer-alert" class="timer-alert">
+    <div class="timer-alert-title">Timer done</div>
+    <div id="timer-alert-what" class="timer-alert-what"></div>
+    <div id="timer-alert-text" class="timer-alert-text"></div>
+    <div class="timer-alert-buttons">
+      <div id="timer-alert-plus" class="timer-alert-button plus">2 more mins</div>
+      <div id="timer-alert-ok" class="timer-alert-button ok">OK</div>
+    </div>
+    <div id="timer-alert-more" class="timer-alert-more"></div>
   </div>
 
   <div id="status" class="status"></div>
@@ -99,6 +113,7 @@
   <script src="sample-data.js"></script>
   <script src="data.js"></script>
   <script src="strip.js"></script>
+  <script src="timer.js"></script>
   <script src="cook.js"></script>
   <script src="app.js"></script>
 </body>

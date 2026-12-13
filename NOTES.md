@@ -32,6 +32,7 @@
 - `touch.js`: stops the page bouncing; lets the strip and ingredients list scroll
 - `strip.js`: the strip of days
 - `cook.js`: the cooking view
+- `timer.js`: timers, the "Timer done" screen and its chime
 - `data.js`: the setup link, fetching from Apps Script, saving the last plan
 - `app.js`: drawing the page
 - `sample-data.js`: the demo plan
@@ -56,6 +57,8 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 - The strip drifts back to today after a minute untouched. It jumps there rather than sliding (calm, and smooth scrolling isn't in Safari 10).
 - Cooking view buttons are 96px tall (Back/Next) and 72px (Home), for wet or messy fingers. No swiping between steps: buttons are harder to trigger by accident with a sleeve or a wrist.
 - Ingredient amounts are found by a pattern (a number, then maybe a unit like g, tsp, tin, clove). Anything it doesn't recognise just shows unbolded, so an odd ingredient can't break it.
+- Timer times are worked out from the clock (when it should end), not by counting seconds, so they stay right even if the old iPad is slow.
+- The chime is made by the iPad itself (Web Audio), so there's no sound file to download. iOS only allows sound after someone has tapped the page; tapping "Start timer" does that. After a reload (e.g. overnight), the first tap unlocks it again.
 - Dinners count by date only. A skipped meal doesn't shift the plan in V1 (that's V2).
 - The script asks for full spreadsheet access (needed to create the test Sheet). Once the real Sheet is in use, we can delete `setUpTestSheet` and limit it to read-only.
 
@@ -69,6 +72,13 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 - Arrow keys and Escape work on the Mac, for testing.
 - The "stop the page bouncing" code moved to `touch.js` and now also lets the ingredients list scroll up and down.
 
+**Step 5: timers** (13 December 2026), tested on the Mac with the demo plan (sound not yet heard on the iPad)
+- Steps with a time get a "Start timer · 12 mins" button. Once started it becomes a big countdown with a Stop button.
+- Timers keep going when you move step or go home, and several can run at once. Other running timers show as small chips ("Step 1 11:49"); tap one to jump to its step. On the home screen they sit in the top bar; tap to reopen the recipe at that step.
+- Stop takes two taps: the first changes it to "Tap again to stop" for 3 seconds.
+- When a timer finishes, the whole screen turns terracotta: "Timer done", which step, the step's text, and big "OK" and "2 more mins" buttons. A soft two-note chime repeats every 4 seconds for up to 2 minutes. No flashing. If several finish together they're shown one after another.
+- Timers are saved on the iPad, so a reload doesn't lose them; one that finished during a reload still shows "Timer done".
+
 ## Publishing changes
 Commits use Tom's GitHub noreply address (set for this project only). After each commit, Tom opens GitHub Desktop and clicks **Push origin**. The iPad gets the update a minute or two later (reload the page).
 
@@ -79,6 +89,7 @@ Commits use Tom's GitHub noreply address (set for this project only). After each
 - If AirDrop ever stops working: serve a one-off setup page from the Mac on the home Wi-Fi (a short address to type), kept out of git.
 
 ## Open questions
+- **Can you hear the chime on the iPad?** iOS may silence web page sounds when the iPad's side switch is set to mute, and it follows the volume buttons. Check: volume up, side switch not on mute, start a timer, wait for it. If it's silent, the full-screen "Timer done" still works, and we can look at other options.
 - ~~Does GitHub Pages load on iOS 10?~~ **Yes** (13 Dec 2026). No need for the Apps Script hosting fallback.
 - ~~Does the strip swipe on the real iPad?~~ **Yes** (13 Dec 2026). Still to check once the cooking view exists: a tap on a tile doesn't count as a swipe, and the page doesn't bounce in the Home Screen app.
 
@@ -87,4 +98,4 @@ Commits use Tom's GitHub noreply address (set for this project only). After each
 - Should the cooking view go back to the home screen by itself after a few hours, so the morning glance never lands on last night's recipe?
 
 ## What's next
-Step 5: timer buttons on steps with a time.
+Step 6: hard to break (regular refresh, overnight reload, "data is old" note, version numbers on files).

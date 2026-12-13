@@ -16,6 +16,7 @@ var Cook = (function () {
   var steps = [];
   var stepIndex = 0;
   var openKey = "";              // which day's dinner is open
+  var openDay = "", openDinner = "";
   var lastKey = "", lastStep = 0; // where we were, to pick up again
 
   // ---------- Small page helpers ----------
@@ -96,6 +97,7 @@ var Cook = (function () {
       box.textContent = recipe ? "No method in the Sheet for this dinner." : "This dinner isn't in the Recipes tab of the Sheet, so there's no recipe to show.";
       back.className = "cook-button back off";
       next.textContent = "Done";
+      Timer.showFor({ dayKey: openDay, dinner: openDinner, stepIndex: -1, step: null });
       return;
     }
 
@@ -107,8 +109,8 @@ var Cook = (function () {
     back.className = "cook-button back" + (stepIndex === 0 ? " off" : "");
     next.textContent = stepIndex === steps.length - 1 ? "Done ✓" : "Next ›";
 
-    // Step 5 adds a timer button here for steps with a time.
-    if (window.Timer) { Timer.showFor(step); }
+    // The timer button for this step (if it has a time), and any running timers.
+    Timer.showFor({ dayKey: openDay, dinner: openDinner, stepIndex: stepIndex, step: step });
 
     lastKey = openKey;
     lastStep = stepIndex;
@@ -130,6 +132,8 @@ var Cook = (function () {
     recipe = theRecipe;
     steps = recipe && recipe.steps ? recipe.steps : [];
     openKey = dayKey + "|" + entry.dinner;
+    openDay = dayKey;
+    openDinner = entry.dinner;
     stepIndex = openKey === lastKey && lastStep < steps.length ? lastStep : 0;
 
     drawTop(entry, dayKey, today);
@@ -149,6 +153,12 @@ var Cook = (function () {
     el("cook").className = "cook screen hidden";
     el("home").className = "home screen";
     document.body.className = "";
+    Timer.showFor(null);
+  }
+
+  // Jump to a step (used when a running timer is tapped).
+  function goTo(index) {
+    if (index >= 0 && index < steps.length) { stepIndex = index; drawStep(); }
   }
 
   function isOpen() {
@@ -171,5 +181,5 @@ var Cook = (function () {
     }, false);
   }
 
-  return { setUp: setUp, open: open, close: close, isOpen: isOpen };
+  return { setUp: setUp, open: open, close: close, isOpen: isOpen, goTo: goTo };
 })();

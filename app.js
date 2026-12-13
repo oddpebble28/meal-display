@@ -173,6 +173,12 @@ var App = (function () {
     Strip.setUp(openDay);
     Cook.setUp();
 
+    // Tapping a running timer on the home screen opens its recipe at its step.
+    Timer.setUp(function (t) {
+      openDay(t.dayKey);
+      if (Cook.isOpen()) { Cook.goTo(t.stepIndex); }
+    }, Cook.goTo);
+
     // Tapping tonight's card opens tonight's recipe.
     el("tonight").addEventListener("click", function () {
       openDay(todayKey());
