@@ -1,44 +1,10 @@
 /* ============================================================
    app.js: the home screen.
    Tonight's dinner, the freezer box, how far the plan runs, and
-   the strip of days (strip.js).
+   the strip of days (strip.js). Tapping a dinner opens the
+   cooking view (cook.js).
    Written in older-style JavaScript (var, function) for Safari 10.
    ============================================================ */
-
-// ---- Stop the page bouncing or scrolling when touched ----
-// Same as Our Week, with one exception: a sideways drag that starts on
-// the strip of days is let through, so the strip can swipe. An up-down
-// drag on the strip is still blocked, or the whole page would bounce.
-// (This touchstart listener also makes :active "pressed" styles work on iOS.)
-(function () {
-  var startX = 0, startY = 0, onStrip = false, decided = false, allow = false;
-
-  function insideStrip(node) {
-    while (node) {
-      if (node.id === "strip-scroller") { return true; }
-      node = node.parentNode;
-    }
-    return false;
-  }
-
-  document.addEventListener("touchstart", function (e) {
-    var t = e.touches[0];
-    startX = t.pageX;
-    startY = t.pageY;
-    onStrip = insideStrip(e.target);
-    decided = false;
-  }, false);
-
-  document.addEventListener("touchmove", function (e) {
-    if (!onStrip) { e.preventDefault(); return; }
-    if (!decided) {
-      var t = e.touches[0];
-      allow = Math.abs(t.pageX - startX) >= Math.abs(t.pageY - startY);
-      decided = true;
-    }
-    if (!allow) { e.preventDefault(); }
-  }, false);
-})();
 
 // Show any JavaScript error on screen: the iPad is hard to debug.
 window.onerror = function (message, file, line) {
@@ -100,14 +66,6 @@ var App = (function () {
     return out;
   }
 
-  // "20 mins", "1 hr", "1 hr 15 mins"
-  function minutesText(n) {
-    if (!n) { return ""; }
-    if (n < 60) { return n + " mins"; }
-    var h = Math.floor(n / 60), m = n % 60;
-    return h + " hr" + (m ? " " + m + " mins" : "");
-  }
-
   // ---------- Drawing ----------
 
   function drawTonight(data, today) {
@@ -127,13 +85,13 @@ var App = (function () {
       setText("tonight-dinner", entry.dinner);
       if (recipe) {
         var bits = [];
-        if (recipe.prepMins) { bits.push("Prep " + minutesText(recipe.prepMins)); }
-        if (recipe.cookMins) { bits.push("Cook " + minutesText(recipe.cookMins)); }
+        if (recipe.prepMins) { bits.push("Prep " + Dates.duration(recipe.prepMins)); }
+        if (recipe.cookMins) { bits.push("Cook " + Dates.duration(recipe.cookMins)); }
         setText("tonight-times", bits.join("   ·   "));
       }
       setText("tonight-notes", entry.notes);
-      // The cooking view arrives in step 4; this marks the card as tappable.
-      if (recipe) { card.className = "tonight can-open"; }
+      // Tappable: opens the cooking view (it explains if the recipe is missing).
+      card.className = "tonight can-open";
       return;
     }
 
@@ -201,18 +159,19 @@ var App = (function () {
   }
 
   // ---------- Opening a day's recipe ----------
-  // The cooking view arrives in step 4. Until then, opening a day just
-  // records which one was asked for, so it can be checked in testing.
+  // Opens even if the recipe is missing from the Sheet: the cooking view
+  // then says so, rather than the tap doing nothing.
   function openDay(key) {
     if (!latestData) { return; }
     var entry = entryFor(latestData.plan, key);
-    var recipe = entry ? latestData.recipes[entry.dinner] : null;
-    App.lastOpened = { date: key, dinner: entry ? entry.dinner : "", hasRecipe: !!recipe };
+    if (!entry) { return; }
+    Cook.open(entry, latestData.recipes[entry.dinner] || null, key, todayKey());
   }
 
   // ---------- Start ----------
   function start() {
     Strip.setUp(openDay);
+    Cook.setUp();
 
     // Tapping tonight's card opens tonight's recipe.
     el("tonight").addEventListener("click", function () {
@@ -233,7 +192,7 @@ var App = (function () {
   }
 
   // The scripts sit at the end of the page, so everything is in place.
-  var api = { lastOpened: null, freezerToday: freezerToday };
+  var api = { freezerToday: freezerToday };
   start();
   return api;
 })();

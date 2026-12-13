@@ -247,6 +247,240 @@ body {
   height: 1px;
 }
 
+/* ---------- Screens: home or cooking, one at a time ---------- */
+.screen.hidden {
+  display: none;
+}
+.cooking .status {
+  display: none;                 /* the status line is for the home screen */
+}
+
+/* ---------- Cooking view ----------
+   Top bar across the top; ingredients left (about a third);
+   the method right (about two thirds), one step at a time. */
+.cook {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px 24px;
+  box-sizing: border-box;
+}
+
+.cook-top {
+  display: flex;
+  align-items: center;
+  padding: 18px 0;
+  flex-shrink: 0;
+}
+.cook-home {
+  flex-shrink: 0;
+  min-width: 130px;
+  height: 72px;                  /* big enough for a wet thumb */
+  line-height: 72px;
+  margin-right: 24px;
+  border: 2px solid #eadccb;
+  border-radius: 14px;
+  background: #fffaf2;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 500;
+  color: #b5553a;
+  touch-action: manipulation;
+}
+.cook-home:active {
+  background: #f3e4d2;
+}
+.cook-title {
+  flex: 1;
+  min-width: 0;
+}
+.cook-day {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a7a70;
+}
+.cook-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 2px 0 4px;
+}
+.cook-times {
+  font-size: 19px;
+  color: #6b5d55;
+}
+.cook-first {
+  flex-shrink: 0;
+  max-width: 300px;
+  margin-left: 20px;
+  padding: 12px 18px;
+  border: 2px solid #b5553a;
+  border-radius: 14px;
+  background: #ffffff;
+}
+.cook-first.hidden {
+  display: none;
+}
+.cook-first-label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #b5553a;
+}
+.cook-first-text {
+  font-size: 24px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.cook-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.cook-label {
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a7a70;
+  flex-shrink: 0;
+}
+
+.cook-ingredients {
+  width: 32%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 10px;
+  margin-right: 20px;
+  background: #fffaf2;
+  border: 2px solid #eadccb;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+.cook-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.cook-list li {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  line-height: 1.25;
+  padding: 9px 0;
+  border-bottom: 1px solid #efe3d4;
+}
+.cook-list.compact li {
+  font-size: 20px;               /* long lists: a little smaller, to fit more */
+  padding: 6px 0;
+}
+.cook-list li:last-child {
+  border-bottom: none;
+}
+.cook-more {
+  display: none;
+  flex-shrink: 0;
+  padding-top: 8px;
+  border-top: 2px solid #eadccb;
+  font-size: 17px;
+  font-weight: 500;
+  color: #b5553a;
+  text-align: center;
+}
+.cook-more.showing {
+  display: block;
+}
+.cook-qty {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: bold;
+}
+.cook-empty {
+  font-size: 20px;
+  color: #a0928a;
+}
+
+.cook-method {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 28px 24px;
+  background: #ffffff;
+  border: 2px solid #eadccb;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+.cook-step-text {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;           /* the step sits in the middle of the space */
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 38px;
+  line-height: 1.3;
+}
+.cook-step-text.long {
+  font-size: 30px;               /* long steps shrink a little to fit */
+}
+.cook-step-text.very {
+  font-size: 25px;
+}
+.cook-step-text.quiet {
+  font-size: 26px;
+  color: #6b5d55;
+}
+.cook-timer {
+  flex-shrink: 0;
+}
+
+.cook-buttons {
+  display: flex;
+  flex-shrink: 0;
+  margin-top: 16px;
+}
+.cook-button {
+  height: 96px;                  /* big: messy hands */
+  line-height: 96px;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 500;
+  touch-action: manipulation;
+}
+.cook-button.back {
+  width: 34%;
+  margin-right: 16px;
+  border: 2px solid #eadccb;
+  background: #fffaf2;
+  color: #6b5d55;
+  box-sizing: border-box;
+}
+.cook-button.back:active {
+  background: #f3e4d2;
+}
+.cook-button.back.off {
+  visibility: hidden;            /* no Back on step 1, but keep the space */
+}
+.cook-button.next {
+  flex: 1;
+  background: #b5553a;
+  color: #ffffff;
+}
+.cook-button.next:active {
+  background: #9c4630;
+}
+
 /* ---------- Small print ---------- */
 .status {
   position: absolute;

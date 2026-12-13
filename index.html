@@ -18,7 +18,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="home" class="home">
+  <!-- ===== Home screen ===== -->
+  <div id="home" class="home screen">
 
     <!-- Today's date on the left, how far the plan goes on the right. -->
     <header class="topbar">
@@ -44,19 +45,61 @@
 
     <!-- The swipeable strip of days: strip.js fills the row with a tile per day. -->
     <section id="strip" class="strip">
-      <div id="strip-scroller" class="strip-scroller">
+      <div id="strip-scroller" class="strip-scroller scroll-x">
         <div id="strip-row" class="strip-row"></div>
       </div>
     </section>
   </div>
 
+  <!-- ===== Cooking view: shown in place of the home screen ===== -->
+  <div id="cook" class="cook screen hidden">
+
+    <!-- Top bar: back home, the dinner, its times, and what to do first. -->
+    <header class="cook-top">
+      <div id="cook-home" class="cook-home">&#8249; Home</div>
+      <div class="cook-title">
+        <div id="cook-day" class="cook-day"></div>
+        <h1 id="cook-name" class="cook-name"></h1>
+        <div id="cook-times" class="cook-times"></div>
+      </div>
+      <div id="cook-first" class="cook-first">
+        <div class="cook-first-label">Before you start</div>
+        <div id="cook-first-text" class="cook-first-text"></div>
+      </div>
+    </header>
+
+    <div class="cook-body">
+      <!-- Left, about a third: ingredients, always visible. -->
+      <section class="cook-ingredients">
+        <div class="cook-label">Ingredients</div>
+        <ul id="cook-list" class="cook-list scroll-y"></ul>
+        <!-- Shown when the list is longer than the space: the iPad hides scroll bars. -->
+        <div id="cook-more" class="cook-more">More below &#8595;</div>
+      </section>
+
+      <!-- Right, about two thirds: the method, one step at a time. -->
+      <section class="cook-method">
+        <div id="cook-step-count" class="cook-label"></div>
+        <div id="cook-step-text" class="cook-step-text"></div>
+        <!-- The timer button for this step goes here (step 5). -->
+        <div id="cook-timer" class="cook-timer"></div>
+        <div class="cook-buttons">
+          <div id="cook-back" class="cook-button back">&#8249; Back</div>
+          <div id="cook-next" class="cook-button next">Next &#8250;</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <div id="status" class="status"></div>
   <div id="error" class="error"></div>
 
+  <script src="touch.js"></script>
   <script src="dates.js"></script>
   <script src="sample-data.js"></script>
   <script src="data.js"></script>
   <script src="strip.js"></script>
+  <script src="cook.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

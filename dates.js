@@ -68,7 +68,15 @@ var Dates = (function () {
     return dayName(key);
   }
 
-  return { keyOf: keyOf, dateOf: dateOf, daysBetween: daysBetween, addDays: addDays,
+  // 20 -> "20 mins", 60 -> "1 hr", 75 -> "1 hr 15 mins"
+  function duration(n) {
+    if (!n) { return ""; }
+    if (n < 60) { return n + " mins"; }
+    var h = Math.floor(n / 60), m = n % 60;
+    return h + " hr" + (m ? " " + m + " mins" : "");
+  }
+
+  return { duration: duration, keyOf: keyOf, dateOf: dateOf, daysBetween: daysBetween, addDays: addDays,
            todayKey: todayKey, longDate: longDate, shortDate: shortDate,
            dayName: dayName, whenWord: whenWord };
 })();

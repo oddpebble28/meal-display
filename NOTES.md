@@ -29,7 +29,9 @@
 - `index.html`: page skeleton and full-screen settings
 - `style.css`: colours and layout
 - `dates.js`: date helpers shared by everything (and `?today=` for testing)
+- `touch.js`: stops the page bouncing; lets the strip and ingredients list scroll
 - `strip.js`: the strip of days
+- `cook.js`: the cooking view
 - `data.js`: the setup link, fetching from Apps Script, saving the last plan
 - `app.js`: drawing the page
 - `sample-data.js`: the demo plan
@@ -52,8 +54,20 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 - The strip uses the iPad's built-in scrolling (`-webkit-overflow-scrolling: touch`), not hand-written swipe code: smoother on old Safari, with the natural flick-and-glide, and iOS only sends a tap when it wasn't a swipe.
 - The whole page is blocked from dragging (as in Our Week) except sideways drags that start on the strip. An up-down drag on the strip is blocked too, or the page would bounce.
 - The strip drifts back to today after a minute untouched. It jumps there rather than sliding (calm, and smooth scrolling isn't in Safari 10).
+- Cooking view buttons are 96px tall (Back/Next) and 72px (Home), for wet or messy fingers. No swiping between steps: buttons are harder to trigger by accident with a sleeve or a wrist.
+- Ingredient amounts are found by a pattern (a number, then maybe a unit like g, tsp, tin, clove). Anything it doesn't recognise just shows unbolded, so an odd ingredient can't break it.
 - Dinners count by date only. A skipped meal doesn't shift the plan in V1 (that's V2).
 - The script asks for full spreadsheet access (needed to create the test Sheet). Once the real Sheet is in use, we can delete `setUpTestSheet` and limit it to read-only.
+
+**Step 4: cooking view** (13 December 2026), tested on the Mac with the demo plan
+- Opens from tonight's card or any day in the strip, in place of the home screen.
+- Top bar: a big "‹ Home" button, which day it is ("Tonight", "Wednesday's dinner"), the dinner name, prep and cook times, the plan's note, and a "Before you start" box (hidden if there's nothing to do first).
+- Left third: ingredients, with the amount in bold ("**400g** lamb mince", "**2 tsp** cumin"). Lists of more than 9 get tighter spacing; if one still doesn't fit, it scrolls and says "More below ↓" until you reach the end.
+- Right two thirds: one step at a time, big serif text, "Step 2 of 5", big Back and Next buttons. Back is hidden on step 1; Next becomes "Done ✓" on the last step and goes home. Long steps get smaller text so they fit.
+- Going home mid-recipe and reopening the same dinner picks up at the same step. After "Done" it starts at step 1 again.
+- A dinner missing from the Recipes tab still opens, and says so, rather than the tap doing nothing.
+- Arrow keys and Escape work on the Mac, for testing.
+- The "stop the page bouncing" code moved to `touch.js` and now also lets the ingredients list scroll up and down.
 
 ## Publishing changes
 Commits use Tom's GitHub noreply address (set for this project only). After each commit, Tom opens GitHub Desktop and clicks **Push origin**. The iPad gets the update a minute or two later (reload the page).
@@ -67,5 +81,9 @@ Commits use Tom's GitHub noreply address (set for this project only). After each
 - ~~Does GitHub Pages load on iOS 10?~~ **Yes** (13 Dec 2026). No need for the Apps Script hosting fallback.
 - ~~Does the strip swipe on the real iPad?~~ **Yes** (13 Dec 2026). Still to check once the cooking view exists: a tap on a tile doesn't count as a swipe, and the page doesn't bounce in the Home Screen app.
 
+## For step 6 (hard to break)
+- **Old copies after an update.** Testing step 4, the browser mixed an old saved copy of the page with new files, which broke it until a fresh reload. GitHub Pages tells browsers to keep files for 10 minutes, and a Home Screen app may keep them longer. Step 6 should add version numbers to the file links (so an update always loads a matching set), and the nightly reload will pick updates up.
+- Should the cooking view go back to the home screen by itself after a few hours, so the morning glance never lands on last night's recipe?
+
 ## What's next
-Step 4: the cooking view (top bar, ingredients on the left, one step at a time on the right).
+Step 5: timer buttons on steps with a time.
