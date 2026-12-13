@@ -94,11 +94,11 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 - **Cooking view left open for 2 hours** with no timer running: goes back to the home screen.
 - **Corner note**: "Updated 14:12 · v6" normally. If Google hasn't answered for 3 hours: "Not updated since 10:12. Showing the saved plan" in terracotta. The saved plan always stays on screen.
 
-**Step 7: the real Sheet** (13 December 2026), in progress
+**Step 7: the real Sheet** (done 13 December 2026)
 - Checked "Family meal plan" (read only, with Tom's OK): tabs Plan, Recipes and Steps, with every heading spelled exactly as the script expects. Every dinner with a recipe matches its name in Recipes exactly. Plan runs 5–18 Dec 2026.
 - Real recipes are longer than the test ones (up to 15 ingredients, 4-line "Before you start", timers up to 100 mins). Checked on screen: it all fits; long ingredient lists scroll with "More below".
 - Change (v7): nights with no recipe on purpose ("Beige night", "Out for dinner", "Spare night") no longer open the cooking view, which would have said "no recipe" as if something were wrong. Their notes show on the home screen; their strip tiles are in italics and don't respond to taps.
-- Still to do (Tom): put the real Sheet's ID into `SHEET_ID` in Apps Script, run testReadPlan, and deploy a new version (`google/SETUP.md`, "Later: switching to the real Sheet").
+- Tom put the real Sheet's ID into `SHEET_ID` in Apps Script and deployed a new version. The iPad shows the real plan (13 Dec 2026). The test Sheet is no longer used.
 
 ## Publishing changes
 Commits use Tom's GitHub noreply address (set for this project only). After each commit, Tom opens GitHub Desktop and clicks **Push origin**.
@@ -117,4 +117,11 @@ Commits use Tom's GitHub noreply address (set for this project only). After each
 - ~~Does the strip swipe on the real iPad?~~ **Yes** (13 Dec 2026). Still to check once the cooking view exists: a tap on a tile doesn't count as a swipe, and the page doesn't bounce in the Home Screen app.
 
 ## What's next
-Step 7: switch to the real Sheet, once Tom has done "Before real data" in CLAUDE.md. Until then, the display runs on the test Sheet. After that, step 8: the feedback week.
+Step 8: the feedback week. Tom and Nicola use it for a week, then Tom runs a quick user test with Nicola, and we fix what comes out of it. Things worth watching for:
+- Does anyone actually glance at the freezer box in the morning, and act on it?
+- Do taps work first time with wet hands (tiles, Next/Back, timers)?
+- Is the text readable from where you stand at the hob?
+- Does it look right every morning without anyone touching it (3am reload, hourly refresh)?
+- Anything confusing when the plan runs out on 18 Dec.
+
+Later tidy-up (optional): delete `setUpTestSheet` from the Apps Script so it only needs read-only access.
