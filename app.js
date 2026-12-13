@@ -137,14 +137,37 @@ var App = (function () {
     setText("runs-to", (today > last ? "Plan ended " : "Plan runs to ") + shortDate(last));
   }
 
+  // The quiet line in the bottom corner: when the plan was last updated,
+  // and the version. If Google hasn't answered for 3 hours (3 hourly
+  // checks in a row), it says so in terracotta, still quietly.
+  var OLD_AFTER = 3 * 3600000;
+
   function drawStatus(info) {
-    var where = MealData.source() === "demo" ? "demo plan" : "Google";
-    var status;
-    if (!info || MealData.source() === "none") { status = ""; }
-    else if (info.fresh) { status = "Loaded from " + where + " at " + clockTime(info.fetchedAt); }
-    else if (info.fetchedAt) { status = (info.failed ? "Couldn't reach Google. " : "") + "Showing the copy saved at " + clockTime(info.fetchedAt); }
-    else { status = info.failed ? "Couldn't reach Google" : "Loading…"; }
-    setText("status", status);
+    var version = "v" + (window.APP_VERSION || "?");
+    var box = el("status");
+    var text, old = false;
+
+    if (MealData.source() === "none") { text = version; }
+    else if (MealData.source() === "demo") { text = "Demo plan  ·  " + version; }
+    else if (!info) { text = "Loading…  ·  " + version; }
+    else if (!info.fetchedAt) { text = (info.failed ? "Couldn't reach Google" : "Loading…") + "  ·  " + version; }
+    else {
+      var age = new Date().getTime() - info.fetchedAt;
+      old = age > OLD_AFTER;
+      text = (old ? "Not updated since " + whenUpdated(info.fetchedAt) + ". Showing the saved plan"
+                  : "Updated " + clockTime(info.fetchedAt)) + "  ·  " + version;
+    }
+    box.textContent = text;
+    box.className = "status" + (old ? " old" : "");
+  }
+
+  // "14:05", "yesterday 14:05" or "Sat 12 Dec"
+  function whenUpdated(ms) {
+    var then = Dates.keyOf(new Date(ms));
+    var days = Dates.daysBetween(then, Dates.keyOf(new Date()));
+    if (days === 0) { return clockTime(ms); }
+    if (days === 1) { return "yesterday " + clockTime(ms); }
+    return shortDate(then);
   }
 
   function draw() {
@@ -192,8 +215,10 @@ var App = (function () {
 
     // Redraw just after midnight, so "tonight" and the freezer box move on
     // even if the page has been open all day.
+    // Also keeps the "Updated…" line honest as time passes.
     setInterval(function () {
       if (todayKey() !== drawnForDay) { draw(); }
+      else { drawStatus(latestInfo); }
     }, 60000);
   }
 

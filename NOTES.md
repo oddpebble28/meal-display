@@ -32,6 +32,9 @@
 - `touch.js`: stops the page bouncing; lets the strip and ingredients list scroll
 - `strip.js`: the strip of days
 - `cook.js`: the cooking view
+- `upkeep.js`: hourly refresh, spotting new versions, nightly reload, leaving a forgotten cooking view
+- `version.txt`: the current version number, checked by the iPad
+- `tools/bump-version.sh`: sets the version number everywhere
 - `timer.js`: timers, the "Timer done" screen and its chime
 - `data.js`: the setup link, fetching from Apps Script, saving the last plan
 - `app.js`: drawing the page
@@ -59,6 +62,9 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 - Ingredient amounts are found by a pattern (a number, then maybe a unit like g, tsp, tin, clove). Anything it doesn't recognise just shows unbolded, so an odd ingredient can't break it.
 - Timer times are worked out from the clock (when it should end), not by counting seconds, so they stay right even if the old iPad is slow.
 - The chime is made by the iPad itself (Web Audio), so there's no sound file to download. iOS only allows sound after someone has tapped the page; tapping "Start timer" does that. After a reload (e.g. overnight), the first tap unlocks it again.
+- Hourly checks, not every 15 minutes (Tom's call): the plan only changes when the food project writes a new one, and the page also checks each time it starts.
+- "Data is old" appears after 3 hours without a good update (3 missed hourly checks), so one Wi-Fi blip doesn't make it look worried.
+- Updates are spotted with `version.txt` rather than by trusting the browser's own caching, because the Home Screen app kept an old copy for over 10 minutes. When a new version is found, the page reloads with `?v=7-<time>` added to its address, which forces a fresh copy. The `#plan=` part is kept.
 - Dinners count by date only. A skipped meal doesn't shift the plan in V1 (that's V2).
 - The script asks for full spreadsheet access (needed to create the test Sheet). Once the real Sheet is in use, we can delete `setUpTestSheet` and limit it to read-only.
 
@@ -79,8 +85,19 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 - When a timer finishes, the whole screen turns terracotta: "Timer done", which step, the step's text, and big "OK" and "2 more mins" buttons. A soft two-note chime repeats every 4 seconds for up to 2 minutes. No flashing. If several finish together they're shown one after another.
 - Timers are saved on the iPad, so a reload doesn't lose them; one that finished during a reload still shows "Timer done".
 
+**Step 6: hard to break** (13 December 2026), tested on the Mac
+- **Version number** in the bottom corner ("v6"). Every file link has `?v=6` on it, so after an update the iPad loads a matching set of new files, never a mix.
+- **Every hour**: asks Google for the latest plan (about 24 requests a day), and asks GitHub whether there's a newer version (`version.txt`). A newer version loads by itself within the hour.
+- **Every night between 3am and 4am**: a fresh reload, so each day starts clean.
+- **Never mid-cooking**: no reload while the cooking view is open, a timer is running or "Timer done" is showing, or in the minute after someone touched the screen. It tries again a minute later.
+- **No reload loops**: if a new version doesn't arrive straight away (GitHub can take a few minutes), it only tries again an hour later.
+- **Cooking view left open for 2 hours** with no timer running: goes back to the home screen.
+- **Corner note**: "Updated 14:12 · v6" normally. If Google hasn't answered for 3 hours: "Not updated since 10:12. Showing the saved plan" in terracotta. The saved plan always stays on screen.
+
 ## Publishing changes
-Commits use Tom's GitHub noreply address (set for this project only). After each commit, Tom opens GitHub Desktop and clicks **Push origin**. The iPad gets the update a minute or two later (reload the page).
+Commits use Tom's GitHub noreply address (set for this project only). After each commit, Tom opens GitHub Desktop and clicks **Push origin**.
+- **Every change to the page needs a new version number**: `sh tools/bump-version.sh 7` (one higher each time). It updates `index.html` and `version.txt` together. Without it, the iPad won't know there's an update.
+- From v6 on, the iPad picks up a new version by itself within an hour (or at the 3am reload). Closing and reopening the app also works.
 
 ## Step 1 setup (done 13 Dec 2026)
 - GitHub repo and Pages: done.
@@ -93,9 +110,5 @@ Commits use Tom's GitHub noreply address (set for this project only). After each
 - ~~Does GitHub Pages load on iOS 10?~~ **Yes** (13 Dec 2026). No need for the Apps Script hosting fallback.
 - ~~Does the strip swipe on the real iPad?~~ **Yes** (13 Dec 2026). Still to check once the cooking view exists: a tap on a tile doesn't count as a swipe, and the page doesn't bounce in the Home Screen app.
 
-## For step 6 (hard to break)
-- **Old copies after an update.** Confirmed on the iPad after step 5: the Home Screen app kept showing the old version (no timers) until Tom waited about 10 minutes and closed the app fully. Testing step 4, the browser mixed an old saved copy of the page with new files, which broke it until a fresh reload. GitHub Pages tells browsers to keep files for 10 minutes, and a Home Screen app may keep them longer. Step 6 should add version numbers to the file links (so an update always loads a matching set), and the nightly reload will pick updates up.
-- Should the cooking view go back to the home screen by itself after a few hours, so the morning glance never lands on last night's recipe?
-
 ## What's next
-Step 6: hard to break (regular refresh, overnight reload, "data is old" note, version numbers on files).
+Step 7: switch to the real Sheet, once Tom has done "Before real data" in CLAUDE.md. Until then, the display runs on the test Sheet. After that, step 8: the feedback week.

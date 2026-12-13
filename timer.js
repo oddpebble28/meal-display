@@ -299,5 +299,10 @@ var Timer = (function () {
     setInterval(tick, 500);
   }
 
-  return { setUp: setUp, showFor: showFor };
+  // True while a timer is running or a "Timer done" is waiting for OK.
+  function isBusy() {
+    return timers.length > 0 || finished.length > 0;
+  }
+
+  return { setUp: setUp, showFor: showFor, isBusy: isBusy };
 })();

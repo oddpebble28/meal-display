@@ -649,6 +649,10 @@ body {
   color: #a0928a;
 }
 
+.status.old {
+  color: #b5553a;                /* still small and quiet, but noticeable */
+}
+
 .error {
   display: none;
   position: absolute;

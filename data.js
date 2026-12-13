@@ -100,28 +100,45 @@ var MealData = (function () {
     try { return JSON.parse(text); } catch (e) { return null; }
   }
 
-  // ---------- The one thing app.js calls ----------
-  // done(plan, info) is called with the saved plan straight away (if any),
-  // then again when a fresh one arrives.
-  // info: { fresh: true/false, fetchedAt: time, failed: true/false }
+  // ---------- What app.js calls ----------
+  // load(done): done(plan, info) is called with the saved plan straight
+  // away (if any), then again each time a fresh one arrives (or fails).
+  // info: { fresh: true/false, fetchedAt: time of last good fetch, failed: true/false }
+  var onData = function () {};
+  var fetching = false;
+
   function load(done) {
+    onData = done;
     var url = read(URL_KEY);
 
-    if (url === "demo") {
-      var demo = window.SAMPLE_PLAN ? window.SAMPLE_PLAN() : null;
-      done(demo, { fresh: true, fetchedAt: new Date().getTime(), failed: !demo });
-      return;
-    }
+    if (url === "demo") { refresh(); return; }
 
     var saved = loadSaved();
     if (saved && saved.data) {
       done(saved.data, { fresh: false, fetchedAt: saved.fetchedAt, failed: false });
     }
     if (!url) { if (!saved) { done(null, { fresh: false, fetchedAt: 0, failed: false }); } return; }
+    refresh();
+  }
 
+  // Ask Google for the latest plan. upkeep.js calls this once an hour.
+  function refresh() {
+    var url = read(URL_KEY);
+    if (!url || fetching) { return; }
+
+    if (url === "demo") {
+      var demo = window.SAMPLE_PLAN ? window.SAMPLE_PLAN() : null;
+      onData(demo, { fresh: true, fetchedAt: new Date().getTime(), failed: !demo });
+      return;
+    }
+
+    fetching = true;
     fetchJsonp(url, function (data) {
+      fetching = false;
+      var saved = loadSaved();
       if (!data || !data.ok || !data.plan) {
-        done(saved ? saved.data : null, {
+        // Failed: keep showing the saved plan, and say when it's from.
+        onData(saved ? saved.data : null, {
           fresh: false, fetchedAt: saved ? saved.fetchedAt : 0, failed: true,
           error: data && data.error ? data.error : ""
         });
@@ -129,7 +146,7 @@ var MealData = (function () {
       }
       var now = new Date().getTime();
       write(SAVED_KEY, JSON.stringify({ fetchedAt: now, data: data }));
-      done(data, { fresh: true, fetchedAt: now, failed: false });
+      onData(data, { fresh: true, fetchedAt: now, failed: false });
     });
   }
 
@@ -141,5 +158,5 @@ var MealData = (function () {
     if (readSetupLink()) { window.location.reload(); }
   }, false);
 
-  return { load: load, source: source };
+  return { load: load, refresh: refresh, source: source };
 })();
