@@ -171,6 +171,54 @@ var App = (function () {
     return shortDate(then);
   }
 
+  // ---------- Big text for across the room ----------
+  // Tonight's dinner and the freezer item should be readable from the
+  // other side of the kitchen. Names vary in length, so each starts very
+  // large and steps down only as far as it needs to fit its box (and at
+  // most 3 lines for the dinner). It can only measure while the home
+  // screen is showing, so the cooking view calls this again on the way out.
+  // Does everything in the box fit inside its padding? (Measured from the
+  // first to the last child, because centred content that overflows
+  // doesn't always show up in the browser's own overflow numbers.)
+  function fits(box) {
+    var kids = box.children;
+    var style = window.getComputedStyle(box);
+    var room = box.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    var top = null, bottom = null;
+    for (var i = 0; i < kids.length; i++) {
+      if (!kids[i].offsetHeight) { continue; } // empty or hidden
+      var r = kids[i].getBoundingClientRect();
+      if (top === null) { top = r.top; }
+      bottom = r.bottom;
+    }
+    return top === null || bottom - top <= room + 1;
+  }
+
+  function fitSize(text, box, sizes, maxLines, lineHeight) {
+    for (var i = 0; i < sizes.length; i++) {
+      text.style.fontSize = sizes[i] + "px";
+      var lines = Math.round(text.offsetHeight / (sizes[i] * lineHeight));
+      if (fits(box) && lines <= maxLines) { return; }
+    }
+  }
+
+  function fitBig() {
+    if (el("home").className.indexOf("hidden") !== -1) { return; }
+    var card = el("tonight");
+    var quiet = card.className.indexOf("quiet") !== -1;
+    fitSize(el("tonight-dinner"), card,
+      quiet ? [72, 64, 56, 48] : [104, 96, 88, 80, 72, 64, 56, 48], 3, 1.05);
+
+    var box = el("freezer");
+    if (box.className.indexOf("showing") === -1) { return; }
+    var things = box.getElementsByClassName("freezer-thing");
+    var sizes = [64, 58, 52, 46, 40, 34, 28];
+    for (var i = 0; i < sizes.length; i++) {
+      for (var j = 0; j < things.length; j++) { things[j].style.fontSize = sizes[i] + "px"; }
+      if (fits(box)) { return; }
+    }
+  }
+
   function draw() {
     var today = todayKey();
     drawnForDay = today;
@@ -180,6 +228,7 @@ var App = (function () {
     drawRunsTo(latestData, today);
     Strip.draw(latestData ? latestData.plan : null, today, latestData ? latestData.recipes : {});
     drawStatus(latestInfo);
+    fitBig();
   }
 
   // ---------- Opening a day's recipe ----------
@@ -226,7 +275,7 @@ var App = (function () {
   }
 
   // The scripts sit at the end of the page, so everything is in place.
-  var api = { freezerToday: freezerToday };
+  var api = { freezerToday: freezerToday, fitBig: fitBig };
   start();
   return api;
 })();

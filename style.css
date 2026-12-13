@@ -76,7 +76,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 30px 40px;
+  padding: 26px 34px;
   background: #fffaf2;
   border: 2px solid #eadccb;
   border-radius: 18px;
@@ -97,9 +97,9 @@ body {
 .tonight-dinner {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: normal;
-  font-size: 66px;
-  line-height: 1.1;
-  margin: 12px 0 18px;
+  font-size: 104px;              /* app.js steps this down to fit long names */
+  line-height: 1.05;
+  margin: 8px 0 14px;
 }
 .tonight-times {
   font-size: 22px;
@@ -122,16 +122,16 @@ body {
 
 /* "Plan finished" and other no-dinner states are quieter. */
 .tonight.quiet .tonight-dinner {
-  font-size: 52px;
+  font-size: 72px;
 }
 
 /* ---------- Freezer box: the boldest thing on screen ---------- */
 .freezer {
   display: none;                 /* shown by app.js when needed */
-  width: 380px;
+  width: 400px;
   flex-shrink: 0;
   margin-left: 24px;
-  padding: 30px 32px;
+  padding: 26px 30px;
   background: #b5553a;
   color: #ffffff;
   border-radius: 18px;
@@ -154,13 +154,13 @@ body {
   margin-top: 16px;
 }
 .freezer-thing {
-  font-size: 40px;
+  font-size: 64px;               /* app.js steps this down to fit */
   font-weight: bold;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 .freezer-for {
-  font-size: 20px;
-  margin-top: 4px;
+  font-size: 22px;
+  margin-top: 6px;
   opacity: 0.9;
 }
 

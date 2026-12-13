@@ -100,6 +100,11 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 - Change (v7): nights with no recipe on purpose ("Beige night", "Out for dinner", "Spare night") no longer open the cooking view, which would have said "no recipe" as if something were wrong. Their notes show on the home screen; their strip tiles are in italics and don't respond to taps.
 - Tom put the real Sheet's ID into `SHEET_ID` in Apps Script and deployed a new version. The iPad shows the real plan (13 Dec 2026). The test Sheet is no longer used.
 
+**Step 8: feedback week** (started 13 Dec 2026)
+- First evening (Tom): cooked from it, acted on the freezer box, timers and Back/Next worked well, readable. Seeing ingredients and the step together beats the recipe in Sheets. Taps occasionally unresponsive: Tom is watching to see if it's the iPad before calling it a problem.
+- Change (v8): tonight's dinner and the freezer item were too small to read from across the room. They now start very large (dinner 104px, freezer item 64px) and step down only as far as needed to fit (dinner: at most 3 lines). The cooking view stays the same size, because you're right in front of it.
+- Still to check: the morning update on 14 Dec.
+
 ## Publishing changes
 Commits use Tom's GitHub noreply address (set for this project only). After each commit, Tom opens GitHub Desktop and clicks **Push origin**.
 - **Every change to the page needs a new version number**: `sh tools/bump-version.sh 7` (one higher each time). It updates `index.html` and `version.txt` together. Without it, the iPad won't know there's an update.

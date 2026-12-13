@@ -154,6 +154,7 @@ var Cook = (function () {
     el("home").className = "home screen";
     document.body.className = "";
     Timer.showFor(null);
+    if (window.App) { App.fitBig(); } // the home screen can be measured again
   }
 
   // Jump to a step (used when a running timer is tapped).
