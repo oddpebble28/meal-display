@@ -1,11 +1,44 @@
 /* ============================================================
    app.js: the home screen.
-   Tonight's dinner, the freezer box, and how far the plan runs.
+   Tonight's dinner, the freezer box, how far the plan runs, and
+   the strip of days (strip.js).
    Written in older-style JavaScript (var, function) for Safari 10.
-
-   Testing a different day: add ?today=2026-12-20 to the address
-   (before any #plan=...). Only for testing; leave it off on the iPad.
    ============================================================ */
+
+// ---- Stop the page bouncing or scrolling when touched ----
+// Same as Our Week, with one exception: a sideways drag that starts on
+// the strip of days is let through, so the strip can swipe. An up-down
+// drag on the strip is still blocked, or the whole page would bounce.
+// (This touchstart listener also makes :active "pressed" styles work on iOS.)
+(function () {
+  var startX = 0, startY = 0, onStrip = false, decided = false, allow = false;
+
+  function insideStrip(node) {
+    while (node) {
+      if (node.id === "strip-scroller") { return true; }
+      node = node.parentNode;
+    }
+    return false;
+  }
+
+  document.addEventListener("touchstart", function (e) {
+    var t = e.touches[0];
+    startX = t.pageX;
+    startY = t.pageY;
+    onStrip = insideStrip(e.target);
+    decided = false;
+  }, false);
+
+  document.addEventListener("touchmove", function (e) {
+    if (!onStrip) { e.preventDefault(); return; }
+    if (!decided) {
+      var t = e.touches[0];
+      allow = Math.abs(t.pageX - startX) >= Math.abs(t.pageY - startY);
+      decided = true;
+    }
+    if (!allow) { e.preventDefault(); }
+  }, false);
+})();
 
 // Show any JavaScript error on screen: the iPad is hard to debug.
 window.onerror = function (message, file, line) {
@@ -18,65 +51,13 @@ window.onerror = function (message, file, line) {
 
 var App = (function () {
 
-  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
-                "August", "September", "October", "November", "December"];
-  var SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
   var latestData = null;
   var latestInfo = null;
   var drawnForDay = "";
 
-  // ---------- Dates ----------
-  // Dates are always built from numbers, never parsed from text:
-  // old Safari reads "2026-12-14" as UTC midnight, which can shift the day.
-
-  // Date -> "2026-12-14", in the iPad's own time.
-  function keyOf(d) {
-    var m = d.getMonth() + 1, day = d.getDate();
-    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
-  }
-
-  // "2026-12-14" -> a Date at midnight, local time.
-  function dateOf(key) {
-    var p = key.split("-");
-    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
-  }
-
-  // Whole days from one key to another (rounding copes with clock changes).
-  function daysBetween(fromKey, toKey) {
-    return Math.round((dateOf(toKey).getTime() - dateOf(fromKey).getTime()) / 86400000);
-  }
-
-  function addDays(key, n) {
-    var d = dateOf(key);
-    return keyOf(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n));
-  }
-
-  function todayKey() {
-    var m = window.location.search.match(/[?&]today=(\d{4}-\d{2}-\d{2})/);
-    return m ? m[1] : keyOf(new Date());
-  }
-
-  // "Sunday 13 December"
-  function longDate(key) {
-    var d = dateOf(key);
-    return DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
-  }
-
-  // "Sat 19 Dec"
-  function shortDate(key) {
-    var d = dateOf(key);
-    return DAYS[d.getDay()].substring(0, 3) + " " + d.getDate() + " " + SHORT_MONTHS[d.getMonth()];
-  }
-
-  // How a dinner day reads from today: "tonight", "tomorrow", "Tuesday".
-  function whenWord(fromKey, key) {
-    var n = daysBetween(fromKey, key);
-    if (n === 0) { return "tonight"; }
-    if (n === 1) { return "tomorrow"; }
-    return DAYS[dateOf(key).getDay()];
-  }
+  // Short names for the shared date helpers (dates.js).
+  var addDays = Dates.addDays, longDate = Dates.longDate, shortDate = Dates.shortDate,
+      whenWord = Dates.whenWord, todayKey = Dates.todayKey;
 
   // ---------- Small page helpers ----------
   function el(id) { return document.getElementById(id); }
@@ -215,11 +196,29 @@ var App = (function () {
     drawTonight(latestData, today);
     drawFreezer(latestData, today);
     drawRunsTo(latestData, today);
+    Strip.draw(latestData ? latestData.plan : null, today);
     drawStatus(latestInfo);
+  }
+
+  // ---------- Opening a day's recipe ----------
+  // The cooking view arrives in step 4. Until then, opening a day just
+  // records which one was asked for, so it can be checked in testing.
+  function openDay(key) {
+    if (!latestData) { return; }
+    var entry = entryFor(latestData.plan, key);
+    var recipe = entry ? latestData.recipes[entry.dinner] : null;
+    App.lastOpened = { date: key, dinner: entry ? entry.dinner : "", hasRecipe: !!recipe };
   }
 
   // ---------- Start ----------
   function start() {
+    Strip.setUp(openDay);
+
+    // Tapping tonight's card opens tonight's recipe.
+    el("tonight").addEventListener("click", function () {
+      openDay(todayKey());
+    }, false);
+
     MealData.load(function (data, info) {
       latestData = data;
       latestInfo = info;
@@ -233,9 +232,8 @@ var App = (function () {
     }, 60000);
   }
 
+  // The scripts sit at the end of the page, so everything is in place.
+  var api = { lastOpened: null, freezerToday: freezerToday };
   start();
-
-  // Date helpers, for later steps (the strip of days, the cooking view).
-  return { keyOf: keyOf, dateOf: dateOf, addDays: addDays, daysBetween: daysBetween,
-           freezerToday: freezerToday, whenWord: whenWord };
+  return api;
 })();

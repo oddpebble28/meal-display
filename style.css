@@ -82,6 +82,9 @@ body {
   border-radius: 18px;
   box-sizing: border-box;
 }
+.tonight.can-open {
+  touch-action: manipulation;    /* no tap delay */
+}
 .tonight.can-open:active {
   background: #f9eee0;           /* a calm "pressed" look, no animation */
 }
@@ -161,9 +164,87 @@ body {
   opacity: 0.9;
 }
 
-/* ---------- Strip of days (step 3) ---------- */
+/* ---------- Strip of days ----------
+   Runs edge to edge (the negative margins undo the page padding), so
+   tiles slide off the side of the screen, which hints "swipe me". */
 .strip {
   flex-shrink: 0;
+  margin: 0 -32px;
+  padding-bottom: 30px;          /* room for the status line */
+}
+.strip.empty-strip {
+  display: none;
+}
+.strip-scroller {
+  position: relative;            /* so tile positions are measured from here */
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;   /* the iPad's own smooth, gliding scroll */
+  padding: 0 32px;
+}
+.strip-scroller::-webkit-scrollbar {
+  display: none;
+}
+.strip-row {
+  white-space: nowrap;           /* keep the tiles in one line */
+  font-size: 0;                  /* no stray gaps between inline tiles */
+}
+.tile {
+  display: inline-block;
+  vertical-align: top;
+  white-space: normal;
+  width: 168px;
+  height: 140px;
+  margin-right: 12px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  background: #fffaf2;
+  border: 2px solid #eadccb;
+  border-radius: 14px;
+  overflow: hidden;
+  touch-action: manipulation;    /* no tap delay */
+}
+.tile[data-date]:active {
+  background: #f3e4d2;
+}
+.tile-day {
+  font-size: 17px;
+  font-weight: 500;
+  color: #8a7a70;
+  margin-bottom: 8px;
+}
+.tile-dinner {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  line-height: 1.2;
+  /* At most 3 lines, then "…" */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.tile.today {
+  border-color: #b5553a;
+  background: #ffffff;
+}
+.tile.today .tile-day {
+  color: #b5553a;
+}
+.tile.past {
+  opacity: 0.55;
+}
+.tile.empty {
+  background: transparent;
+  border-style: dashed;
+}
+.tile.empty .tile-dinner {
+  font-size: 18px;
+  color: #a0928a;
+}
+.strip-end {
+  display: inline-block;
+  width: 20px;
+  height: 1px;
 }
 
 /* ---------- Small print ---------- */

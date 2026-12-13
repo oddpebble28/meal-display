@@ -17,9 +17,18 @@
 - Redraws itself just after midnight, so tonight and the freezer box move on without a reload.
 - Room is left at the bottom for the strip of days (step 3).
 
+**Step 3: strip of days** (13 December 2026), tested on the Mac with the demo plan (mouse, not touch)
+- A row of day tiles along the bottom, edge to edge: "Yesterday", "Today", "Tomorrow", then "Tue 15 Dec" and so on, each with its dinner.
+- Today has a terracotta border; past days are faded; days with no dinner show a dashed "Nothing planned" tile.
+- Goes back up to 14 days and forward to the end of the plan. It rests with yesterday on the left and today next to it. After the plan ends, it rests on the plan's last days.
+- Swipe with the iPad's own scrolling. Tap a tile (or tonight's card) to open that day's recipe. Nothing visible happens on tap yet: the cooking view is step 4.
+- If left swiped away, it drifts back to today after a minute, so the next glance is right.
+
 ## Files
 - `index.html`: page skeleton and full-screen settings
 - `style.css`: colours and layout
+- `dates.js`: date helpers shared by everything (and `?today=` for testing)
+- `strip.js`: the strip of days
 - `data.js`: the setup link, fetching from Apps Script, saving the last plan
 - `app.js`: drawing the page
 - `sample-data.js`: the demo plan
@@ -39,6 +48,9 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 - Blank "Take out days ahead" becomes 1 in the script, so the page never has to guess.
 - The test Sheet is made by a script function rather than by hand, so its dates are always current and its layout matches exactly.
 - The freezer box only shows things whose take-out day is exactly today. If one was missed yesterday, it doesn't nag today. Reason: the page can't tell "missed" from "already taken out", and showing something that's already in the fridge would make the box less trustworthy. Worth checking with Nicola in the feedback week.
+- The strip uses the iPad's built-in scrolling (`-webkit-overflow-scrolling: touch`), not hand-written swipe code: smoother on old Safari, with the natural flick-and-glide, and iOS only sends a tap when it wasn't a swipe.
+- The whole page is blocked from dragging (as in Our Week) except sideways drags that start on the strip. An up-down drag on the strip is blocked too, or the page would bounce.
+- The strip drifts back to today after a minute untouched. It jumps there rather than sliding (calm, and smooth scrolling isn't in Safari 10).
 - Dinners count by date only. A skipped meal doesn't shift the plan in V1 (that's V2).
 - The script asks for full spreadsheet access (needed to create the test Sheet). Once the real Sheet is in use, we can delete `setUpTestSheet` and limit it to read-only.
 
@@ -49,6 +61,7 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 
 ## Open questions
 - **Does GitHub Pages load on iOS 10?** Answered once Tom tries it. If not, the fallback is serving the page from Apps Script too.
+- **Does the strip swipe nicely on the real iPad?** Tested with a mouse on the Mac only. Check on the iPad: sideways swipe glides, the page itself doesn't bounce, a tap on a tile doesn't count as a swipe.
 
 ## What's next
-Step 3: the swipeable strip of days along the bottom, past days included, tap to open.
+Step 4: the cooking view (top bar, ingredients on the left, one step at a time on the right).

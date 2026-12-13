@@ -42,15 +42,21 @@
       </section>
     </main>
 
-    <!-- The swipeable strip of days goes here (step 3). -->
-    <section id="strip" class="strip"></section>
+    <!-- The swipeable strip of days: strip.js fills the row with a tile per day. -->
+    <section id="strip" class="strip">
+      <div id="strip-scroller" class="strip-scroller">
+        <div id="strip-row" class="strip-row"></div>
+      </div>
+    </section>
   </div>
 
   <div id="status" class="status"></div>
   <div id="error" class="error"></div>
 
+  <script src="dates.js"></script>
   <script src="sample-data.js"></script>
   <script src="data.js"></script>
+  <script src="strip.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
