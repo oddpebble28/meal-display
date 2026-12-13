@@ -90,8 +90,9 @@ var App = (function () {
         setText("tonight-times", bits.join("   ·   "));
       }
       setText("tonight-notes", entry.notes);
-      // Tappable: opens the cooking view (it explains if the recipe is missing).
-      card.className = "tonight can-open";
+      // Tappable only if there's a recipe. Nights like "Out for dinner" or
+      // "Spare night" have none on purpose: their notes say what to do.
+      if (recipe) { card.className = "tonight can-open"; }
       return;
     }
 
@@ -177,18 +178,20 @@ var App = (function () {
     drawTonight(latestData, today);
     drawFreezer(latestData, today);
     drawRunsTo(latestData, today);
-    Strip.draw(latestData ? latestData.plan : null, today);
+    Strip.draw(latestData ? latestData.plan : null, today, latestData ? latestData.recipes : {});
     drawStatus(latestInfo);
   }
 
   // ---------- Opening a day's recipe ----------
-  // Opens even if the recipe is missing from the Sheet: the cooking view
-  // then says so, rather than the tap doing nothing.
+  // Only dinners with a recipe open. Nights like "Out for dinner" have
+  // no recipe on purpose, and a cooking view saying "no recipe" would
+  // look like something had gone wrong.
   function openDay(key) {
     if (!latestData) { return; }
     var entry = entryFor(latestData.plan, key);
-    if (!entry) { return; }
-    Cook.open(entry, latestData.recipes[entry.dinner] || null, key, todayKey());
+    var recipe = entry ? latestData.recipes[entry.dinner] : null;
+    if (!recipe) { return; }
+    Cook.open(entry, recipe, key, todayKey());
   }
 
   // ---------- Start ----------

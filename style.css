@@ -233,6 +233,9 @@ body {
 .tile.past {
   opacity: 0.55;
 }
+.tile.no-recipe .tile-dinner {
+  font-style: italic;            /* "Out for dinner": a plan, not a recipe */
+}
 .tile.empty {
   background: transparent;
   border-style: dashed;

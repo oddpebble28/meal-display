@@ -45,7 +45,8 @@ var Strip = (function () {
 
   // ---------- Drawing ----------
   // plan: the list of dinners (sorted by date). today: "2026-12-14".
-  function draw(plan, today) {
+  // recipes: by dinner name; only days with a recipe can be tapped.
+  function draw(plan, today, recipes) {
     var row = document.getElementById("strip-row");
     var keepLeft = scroller.scrollLeft;
     row.innerHTML = "";
@@ -78,7 +79,8 @@ var Strip = (function () {
       var tile = make("div", "tile" + (n === 0 ? " today" : n < 0 ? " past" : "") + (entry ? "" : " empty"));
       tile.appendChild(make("div", "tile-day", label));
       tile.appendChild(make("div", "tile-dinner", entry ? entry.dinner : "Nothing planned"));
-      if (entry) { tile.setAttribute("data-date", key); }
+      if (entry && recipes && recipes[entry.dinner]) { tile.setAttribute("data-date", key); }
+      else if (entry) { tile.className += " no-recipe"; }
       row.appendChild(tile);
 
       if (key === yesterday || (!homeTile && key >= yesterday)) { homeTile = tile; }
