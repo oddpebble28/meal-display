@@ -1,7 +1,8 @@
 # Meal display: notes
 
 ## What's built
-**Step 1: hosting and data test** (13 December 2026), built and tested on the Mac, not yet on the iPad
+**Step 1: hosting and data test** (13 December 2026). Hosting works on the iPad; the Google side isn't set up yet
+- Live at https://oddpebble28.github.io/meal-display/ (GitHub Pages, public repo `oddpebble28/meal-display`). Tom opened it on the iPad with `#plan=demo` on 13 Dec: it looks the same as on the Mac and the strip swipes.
 - A tiny page showing today's date and tonight's dinner, with a status line bottom right saying where the data came from ("Loaded from Google at 11:44" or "Showing the copy saved at…").
 - `google/Code.gs`: the Apps Script. It reads the Plan, Recipes and Steps tabs and sends everything the page will ever need (whole plan, all recipes and steps) in one go. It only reads the Sheet.
 - `setUpTestSheet()` in the script makes "Family meal plan (TEST)" in Tom's Drive with 4 made-up dinners, dated from the day it's run.
@@ -54,14 +55,17 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 - Dinners count by date only. A skipped meal doesn't shift the plan in V1 (that's V2).
 - The script asks for full spreadsheet access (needed to create the test Sheet). Once the real Sheet is in use, we can delete `setUpTestSheet` and limit it to read-only.
 
+## Publishing changes
+Commits use Tom's GitHub noreply address (set for this project only). After each commit, Tom opens GitHub Desktop and clicks **Push origin**. The iPad gets the update a minute or two later (reload the page).
+
 ## What Tom needs to do (step 1)
-1. **Say yes to GitHub**: create a public repo `meal-display` and turn on GitHub Pages (I'll do it with you, or you can).
+1. ~~GitHub repo and Pages~~ Done 13 Dec 2026.
 2. **Set up the Apps Script**: follow `google/SETUP.md` steps 1–4.
-3. **On the iPad**: open `https://<github-name>.github.io/meal-display/#plan=<script address>` in Safari. Tell me what you see. If it works: Share → Add to Home Screen.
+3. **On the iPad**: open `https://oddpebble28.github.io/meal-display/#plan=<script address>` in Safari. Check the corner says "Loaded from Google at…". Then Share → Add to Home Screen.
 
 ## Open questions
-- **Does GitHub Pages load on iOS 10?** Answered once Tom tries it. If not, the fallback is serving the page from Apps Script too.
-- **Does the strip swipe nicely on the real iPad?** Tested with a mouse on the Mac only. Check on the iPad: sideways swipe glides, the page itself doesn't bounce, a tap on a tile doesn't count as a swipe.
+- ~~Does GitHub Pages load on iOS 10?~~ **Yes** (13 Dec 2026). No need for the Apps Script hosting fallback.
+- ~~Does the strip swipe on the real iPad?~~ **Yes** (13 Dec 2026). Still to check once the cooking view exists: a tap on a tile doesn't count as a swipe, and the page doesn't bounce in the Home Screen app.
 
 ## What's next
 Step 4: the cooking view (top bar, ingredients on the left, one step at a time on the right).
