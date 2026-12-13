@@ -18,12 +18,33 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="test-card">
-    <div id="today" class="label"></div>
-    <div class="label small">Tonight</div>
-    <h1 id="dinner" class="dinner">Loading…</h1>
-    <div id="detail" class="detail"></div>
-  </main>
+  <div id="home" class="home">
+
+    <!-- Today's date on the left, how far the plan goes on the right. -->
+    <header class="topbar">
+      <div id="today" class="today"></div>
+      <div id="runs-to" class="runs-to"></div>
+    </header>
+
+    <main class="main">
+      <!-- Tonight's dinner. Tapping it will open the cooking view (step 4). -->
+      <div id="tonight" class="tonight">
+        <div id="tonight-label" class="tonight-label">Tonight</div>
+        <h1 id="tonight-dinner" class="tonight-dinner">Loading…</h1>
+        <div id="tonight-times" class="tonight-times"></div>
+        <div id="tonight-notes" class="tonight-notes"></div>
+      </div>
+
+      <!-- Freezer box: hidden when nothing needs taking out today. -->
+      <section id="freezer" class="freezer">
+        <div class="freezer-label">Take out of the freezer today</div>
+        <div id="freezer-items"></div>
+      </section>
+    </main>
+
+    <!-- The swipeable strip of days goes here (step 3). -->
+    <section id="strip" class="strip"></section>
+  </div>
 
   <div id="status" class="status"></div>
   <div id="error" class="error"></div>

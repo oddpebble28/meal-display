@@ -9,6 +9,14 @@
 - The last plan that loaded is saved on the device and shown if Google can't be reached.
 - JavaScript errors show on screen in a yellow bar (the iPad is hard to debug).
 
+**Step 2: home screen** (13 December 2026), tested on the Mac with the demo plan
+- Top bar: today's date (terracotta) and "Plan runs to Sat 19 Dec" (or "Plan ended…" once it's over).
+- Tonight's dinner on a big card, with prep and cook times and any notes. It's marked as tappable, ready for the cooking view in step 4.
+- Freezer box: solid terracotta, white text, on the right. Each item says what it's for ("for tomorrow: Chicken traybake"). Hidden when nothing needs taking out, and tonight's card then fills the width.
+- Other states: "Plan finished: freezer food or leftovers tonight", "Nothing planned tonight" (with "The plan starts…" if it hasn't yet), "Not set up yet", "Couldn't load the plan".
+- Redraws itself just after midnight, so tonight and the freezer box move on without a reload.
+- Room is left at the bottom for the strip of days (step 3).
+
 ## Files
 - `index.html`: page skeleton and full-screen settings
 - `style.css`: colours and layout
@@ -21,6 +29,8 @@
 ## Running it on the Mac
 In this folder: `python3 -m http.server 8001`, then open `http://localhost:8001/#plan=demo`.
 
+To test a different day, add `?today=` before the `#`: `http://localhost:8001/?today=2026-12-21#plan=demo`. The demo plan always runs from yesterday to 6 days ahead of the real date.
+
 ## Decisions
 - Same approach as Our Week: plain HTML/CSS/JS in older-style JavaScript (`var`, `function`), flexbox not grid, dates built from numbers never parsed from text.
 - Data via JSONP (a `<script>` tag) from Apps Script, as Our Week does. Proven on this iPad.
@@ -28,6 +38,8 @@ In this folder: `python3 -m http.server 8001`, then open `http://localhost:8001/
 - The script finds columns by their header name, so a reordered column in the Sheet won't break anything. Dates can be real dates or text like 14/12/2026.
 - Blank "Take out days ahead" becomes 1 in the script, so the page never has to guess.
 - The test Sheet is made by a script function rather than by hand, so its dates are always current and its layout matches exactly.
+- The freezer box only shows things whose take-out day is exactly today. If one was missed yesterday, it doesn't nag today. Reason: the page can't tell "missed" from "already taken out", and showing something that's already in the fridge would make the box less trustworthy. Worth checking with Nicola in the feedback week.
+- Dinners count by date only. A skipped meal doesn't shift the plan in V1 (that's V2).
 - The script asks for full spreadsheet access (needed to create the test Sheet). Once the real Sheet is in use, we can delete `setUpTestSheet` and limit it to read-only.
 
 ## What Tom needs to do (step 1)
@@ -39,4 +51,4 @@ In this folder: `python3 -m http.server 8001`, then open `http://localhost:8001/
 - **Does GitHub Pages load on iOS 10?** Answered once Tom tries it. If not, the fallback is serving the page from Apps Script too.
 
 ## What's next
-Step 2: home screen (tonight's dinner, freezer box, "plan runs to", after-plan-ends), built against the demo plan.
+Step 3: the swipeable strip of days along the bottom, past days included, tap to open.

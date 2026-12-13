@@ -1,67 +1,177 @@
 /* ============================================================
    Warm kitchen: cream background, terracotta accents, serif for
    dinner names, clean sans-serif for labels.
-   Only CSS that Safari 10 supports (flexbox, no grid, no variables
-   in anything that matters).
+   Laid out for the iPad in landscape: 1024 x 768 CSS pixels.
+   Only CSS that Safari 10 supports: flexbox (no grid), no CSS
+   variables, no gap on flexbox (margins instead).
    ============================================================ */
+
+/* ---- Colours, kept in one place for easy changing ----
+   cream        #f6efe3   page
+   card         #fffaf2   tonight card
+   brown        #3b2f2a   main text
+   soft brown   #6b5d55   secondary text
+   quiet        #a0928a   quiet text
+   terracotta   #b5553a   accents and freezer box
+*/
 
 html, body {
   margin: 0;
   padding: 0;
   height: 100%;
   overflow: hidden;              /* no page scrolling or bounce */
-  background: #f6efe3;           /* cream */
-  color: #3b2f2a;                /* warm dark brown */
+  background: #f6efe3;
+  color: #3b2f2a;
   -webkit-text-size-adjust: 100%;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  -webkit-touch-callout: none;
 }
 
 body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  display: -webkit-box;
-  display: -webkit-flex;
+}
+
+.serif {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* ---------- Home screen: three bands stacked top to bottom ---------- */
+.home {
+  height: 100%;
   display: flex;
-  -webkit-align-items: center;
-  align-items: center;
-  -webkit-justify-content: center;
-  justify-content: center;
+  flex-direction: column;
+  padding: 0 32px;
+  box-sizing: border-box;
 }
 
-.test-card {
-  text-align: center;
-  padding: 40px;
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 26px 0 18px;
+  flex-shrink: 0;
 }
-
-.label {
-  font-size: 26px;
-  color: #b5553a;                /* terracotta */
-  letter-spacing: 1px;
+.today {
+  font-size: 28px;
+  font-weight: 500;
+  color: #b5553a;
 }
-.label.small {
+.runs-to {
   font-size: 20px;
-  text-transform: uppercase;
-  margin-top: 30px;
   color: #8a7a70;
 }
 
-.dinner {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: normal;
-  font-size: 64px;
-  margin: 10px 0 20px;
+.main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding-bottom: 24px;
 }
 
-.detail {
+/* ---------- Tonight's dinner ---------- */
+.tonight {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 30px 40px;
+  background: #fffaf2;
+  border: 2px solid #eadccb;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+.tonight.can-open:active {
+  background: #f9eee0;           /* a calm "pressed" look, no animation */
+}
+.tonight-label {
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a7a70;
+}
+.tonight-dinner {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  font-size: 66px;
+  line-height: 1.1;
+  margin: 12px 0 18px;
+}
+.tonight-times {
   font-size: 22px;
   color: #6b5d55;
 }
+.tonight-notes {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #6b5d55;
+  margin-top: 10px;
+}
+.tonight-open {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #b5553a;
+}
 
+/* "Plan finished" and other no-dinner states are quieter. */
+.tonight.quiet .tonight-dinner {
+  font-size: 52px;
+}
+
+/* ---------- Freezer box: the boldest thing on screen ---------- */
+.freezer {
+  display: none;                 /* shown by app.js when needed */
+  width: 380px;
+  flex-shrink: 0;
+  margin-left: 24px;
+  padding: 30px 32px;
+  background: #b5553a;
+  color: #ffffff;
+  border-radius: 18px;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+}
+.freezer.showing {
+  display: flex;
+}
+.freezer-label {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+.freezer-item {
+  margin-top: 16px;
+}
+.freezer-thing {
+  font-size: 40px;
+  font-weight: bold;
+  line-height: 1.1;
+}
+.freezer-for {
+  font-size: 20px;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+/* ---------- Strip of days (step 3) ---------- */
+.strip {
+  flex-shrink: 0;
+}
+
+/* ---------- Small print ---------- */
 .status {
   position: absolute;
-  bottom: 14px;
-  right: 20px;
-  font-size: 15px;
+  bottom: 8px;
+  right: 32px;
+  font-size: 14px;
   color: #a0928a;
 }
 
