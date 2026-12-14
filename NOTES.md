@@ -103,7 +103,8 @@ To test a different day, add `?today=` before the `#`: `http://localhost:8001/?t
 **Step 8: feedback week** (started 13 Dec 2026)
 - First evening (Tom): cooked from it, acted on the freezer box, timers and Back/Next worked well, readable. Seeing ingredients and the step together beats the recipe in Sheets. Taps occasionally unresponsive: Tom is watching to see if it's the iPad before calling it a problem.
 - Change (v8): tonight's dinner and the freezer item were too small to read from across the room. They now start very large (dinner 104px, freezer item 64px) and step down only as far as needed to fit (dinner: at most 3 lines). The cooking view stays the same size, because you're right in front of it.
-- Still to check: the morning update on 14 Dec.
+- 14 Dec morning: v8 arrived on the iPad by itself overnight (after Tom pushed). Self-updating confirmed working.
+- Added to V2 in CLAUDE.md (Tom, 14 Dec): investigate turning the screen off or blacking it out at night and at set quiet times.
 
 ## Publishing changes
 Commits use Tom's GitHub noreply address (set for this project only). After each commit, Tom opens GitHub Desktop and clicks **Push origin**.

@@ -37,6 +37,7 @@ Anything that saves data back. Don't build these now, but don't make choices in 
 - End-of-recipe check-in: up to 3 quick questions (liked it? smooth? anything break?).
 - Usage tracking (how often it's opened, which views get used).
 - Photos and images for recipes.
+- Investigate turning the screen off, or blacking it out, at night and at set quiet times of day.
 
 Later: mounting on the fridge.
 Deliberately out: anything for the kids, a clock, shopping lists, editing the plan on the iPad.
